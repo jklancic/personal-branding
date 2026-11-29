@@ -10,7 +10,7 @@ COPY . .
 RUN npm run build -- --configuration production
 
 # --- Runtime stage -----------------------------------------------------------
-FROM nginx:1.27-alpine AS runtime
+FROM nginx:1.30-alpine AS runtime
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist/me/browser /usr/share/nginx/html
