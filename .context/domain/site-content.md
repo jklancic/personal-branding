@@ -38,6 +38,15 @@ repositories. Everything is in English. Visitors are recruiters and peers.
   company, date range (`Month YYYY - Month YYYY` or `- Present`) and one sentence. Ends with the
   LinkedIn card. The current role (Staff Software Engineer, SAP LeanIX, from August 2025) must
   match the Home hero and subtitle.
+- **Card headings:** every employer card starts with an `h3` of company type plus one emoji
+  (`<span class="card-emoji" aria-hidden="true">`), no Font Awesome icon. Pinned by
+  `about.component.spec.ts`:
+  - `Corporation 🏢`: SAP LeanIX, from August 2025, with the note that SAP acquired LeanIX.
+  - `Unicorn startup 🦄`: LeanIX roles before August 2025; company written `LeanIX`.
+  - `Startup 🚀`: GlobaliD, neutrino8.
+  - `Small company 🏠`: GoOpti.
+  - Decided 2026-11-29 by the user: the LeanIX years before August 2025 count as the startup
+    era, and the SAP corporation era starts with the August 2025 role.
 - **GitHub page:** `GET https://api.github.com/users/jklancic/repos` (the API's default first
   page, 30 repos, unauthenticated), sorted by `updated_at`, newest first.
   - States: spinner with `Loading repositories...`; error
@@ -57,8 +66,6 @@ repositories. Everything is in English. Visitors are recruiters and peers.
 
 - A job change touches the About timeline, the Home hero text and subtitles together:
   `.context/skills/update-experience-and-copy.md`.
-- The SAP LeanIX card is headed `Startup` with a star icon, like the real startup cards. Looks
-  like a copy-paste leftover; ask the user before changing it.
 - The footer copyright year (`© 2026`) is hard-coded; update it in January.
 - The GitHub API allows 60 unauthenticated requests per hour per visitor IP; past that the page
   shows its error state. That's accepted: no token goes into a public bundle.

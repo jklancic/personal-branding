@@ -56,8 +56,15 @@
   gap: 10px;
 }
 
-.card h3 i {
-  color: var(--accent);
+.card-emoji {
+  font-size: 1.1em;
+  line-height: 1;
+}
+
+.card-note {
+  margin: -10px 0 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
 }
 
 .linkedin-card {
