@@ -1,29 +1,30 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [AppComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it(`should have the 'me' title`, () => {
+  it('should have the portfolio title', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('me');
+    expect(fixture.componentInstance.title).toEqual('Jernej Klancic | Portfolio');
   });
 
-  it('should render title', () => {
+  it('should render the navigation links', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, me');
+    const links = Array.from(compiled.querySelectorAll('.nav-links a')).map(a => a.textContent?.trim());
+    expect(links).toEqual(['Home', 'About Me', 'GitHub']);
   });
 });

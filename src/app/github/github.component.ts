@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { DatePipe } from '@angular/common';
 
@@ -16,6 +16,7 @@ interface GithubRepo {
   standalone: true,
   imports: [DatePipe],
   templateUrl: './github.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./github.component.css']
 })
 export class GithubComponent implements OnInit {
