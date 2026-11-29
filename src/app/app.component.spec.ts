@@ -24,7 +24,24 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    const links = Array.from(compiled.querySelectorAll('.nav-links a')).map(a => a.textContent?.trim());
+    const links = Array.from(compiled.querySelectorAll('.nav-links a')).map((a) =>
+      a.textContent?.trim(),
+    );
     expect(links).toEqual(['Home', 'About Me', 'GitHub']);
+  });
+
+  it('should link the footer to the real profiles', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const hrefs = Array.from(compiled.querySelectorAll<HTMLAnchorElement>('.footer-links a')).map(
+      (a) => a.href,
+    );
+    expect(hrefs).toEqual([
+      'https://www.linkedin.com/in/jernej-klancic-profile/',
+      'https://github.com/jklancic',
+      'https://medium.com/@jernej.klancic',
+      'mailto:jernej.klancic@gmail.com',
+    ]);
   });
 });

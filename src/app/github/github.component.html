@@ -3,7 +3,11 @@
 
   <div class="github-intro card">
     <div class="github-header">
-      <img src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png" alt="GitHub Logo" class="github-logo">
+      <img
+        src="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png"
+        alt="GitHub Logo"
+        class="github-logo"
+      />
       <div>
         <h3>jklancic</h3>
         <a href="https://github.com/jklancic" target="_blank" class="github-profile-link">
@@ -14,31 +18,31 @@
     <p>A collection of my public repositories showcasing various projects and code samples.</p>
   </div>
 
-  @if (loading) {
+  @if (loading()) {
     <div class="loading-container">
       <div class="loading-spinner"></div>
       <p>Loading repositories...</p>
     </div>
   }
 
-  @if (error) {
+  @if (error(); as message) {
     <div class="error-container card">
       <i class="fas fa-exclamation-circle"></i>
-      <p>{{ error }}</p>
+      <p>{{ message }}</p>
       <button (click)="fetchRepos()" class="btn">Try Again</button>
     </div>
   }
 
-  @if (!loading && !error && repos.length === 0) {
+  @if (!loading() && !error() && repos().length === 0) {
     <div class="no-repos card">
       <i class="fas fa-folder-open"></i>
       <p>No repositories found.</p>
     </div>
   }
 
-  @if (repos.length > 0) {
+  @if (repos().length > 0) {
     <div class="repo-grid">
-      @for (repo of repos; track repo) {
+      @for (repo of repos(); track repo.name) {
         <div class="repo-card card">
           <div class="repo-header">
             <h3 class="repo-name">
@@ -60,12 +64,15 @@
           <div class="repo-footer">
             @if (repo.language) {
               <div class="repo-language">
-                <span class="language-dot" [style.backgroundColor]="getLanguageColor(repo.language)"></span>
+                <span
+                  class="language-dot"
+                  [style.backgroundColor]="getLanguageColor(repo.language)"
+                ></span>
                 {{ repo.language }}
               </div>
             }
             <div class="repo-updated">
-              <i class="far fa-clock"></i> Updated {{ repo.updated_at | date:'MMM d, yyyy' }}
+              <i class="far fa-clock"></i> Updated {{ repo.updated_at | date: 'MMM d, yyyy' }}
             </div>
           </div>
         </div>

@@ -39,7 +39,10 @@ body {
 }
 
 /* Global classes that can be used in all components */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: 'Space Grotesk', 'Inter', sans-serif;
   letter-spacing: -0.02em;
 }
@@ -86,7 +89,10 @@ h2 {
   border-radius: 6px;
   text-decoration: none;
   font-weight: 600;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
   margin-right: 15px;
   margin-top: 15px;
   border: none;
@@ -121,7 +127,11 @@ h2 {
   box-shadow: var(--shadow);
   padding: 30px;
   margin-bottom: 30px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
 }
 
 .card:hover {

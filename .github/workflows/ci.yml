@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 26.13.1
+          cache: npm
+
+      - run: npm ci
+      # Every quality gate: format, lint, duplication, dead code, tests with coverage, build.
+      - run: npm run check
+      - run: npm run audit:prod
