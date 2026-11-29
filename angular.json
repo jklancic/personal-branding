@@ -98,7 +98,14 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "buildTarget": ":build:testing",
-            "runner": "vitest"
+            "runner": "vitest",
+            "coverageReporters": ["text-summary"],
+            "coverageThresholds": {
+              "statements": 99,
+              "branches": 99,
+              "functions": 99,
+              "lines": 99
+            }
           }
         }
       }

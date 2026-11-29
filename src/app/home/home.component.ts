@@ -1,55 +1,64 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-
 import { HttpClient } from '@angular/common/http';
+
 import { environment } from '../../environments/environment';
+
+/** One item of the Medium RSS wrapper's `/api/feed/<user>` response; every field may be missing. */
+interface FeedItem {
+  title?: string;
+  link?: string;
+  pubDate?: string;
+  categories?: string[];
+}
+
+interface MediumPost {
+  title: string;
+  link: string;
+  pubDate: string;
+  categories: string[];
+}
 
 @Component({
   selector: 'app-home',
-  standalone: true,
   imports: [RouterLink],
   templateUrl: './home.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrls: ['./home.component.css']
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  styleUrls: ['./home.component.css'],
 })
 export class HomeComponent implements OnInit {
+  private readonly http = inject(HttpClient);
 
-  mediumPost: { title: string; link: string, pubDate: string, categories: [] } | null = null;
-  isLoading: boolean = true;
-  error: boolean = false;
-
-  constructor(private http: HttpClient) {}
+  readonly mediumPost = signal<MediumPost | null>(null);
+  readonly isLoading = signal(true);
+  readonly error = signal(false);
 
   ngOnInit(): void {
     this.fetchMediumPosts();
   }
 
-  /**
-   * Fetches the latest Medium posts using the RSS wrapper API.
-   * The API URL is constructed using the Medium username from the environment configuration.
-   * The response is expected to be an array of posts, and the first post's details are stored in the mediumPost property.
-   * If an error occurs during the fetch, it sets the error state to true and logs the error to the console.
-   */
-  fetchMediumPosts() {
-    const mediumRssWrapperUrl = `${environment.mediumRssWrapperUrl}/api/feed/${environment.mediumUsername}?size=1`;
+  /** Loads the latest Medium post through the RSS wrapper (see .context/domain/site-content.md). */
+  fetchMediumPosts(): void {
+    const url = `${environment.mediumRssWrapperUrl}/api/feed/${environment.mediumUsername}?size=1`;
 
-    this.http.get<any>(mediumRssWrapperUrl).subscribe({
+    this.http.get<FeedItem[]>(url).subscribe({
       next: (response) => {
-        if (response.length > 0) {
-          this.mediumPost = {
-            title: response[0].title ?? 'Untitled',
-            link: response[0].link ?? '#',
-            pubDate: response[0].pubDate ?? 'Undefined',
-            categories: response[0].categories ?? [],
-          };
+        const latest = response[0];
+        if (latest) {
+          this.mediumPost.set({
+            title: latest.title ?? 'Untitled',
+            link: latest.link ?? '#',
+            pubDate: latest.pubDate ?? 'Undefined',
+            categories: latest.categories ?? [],
+          });
         }
-        this.isLoading = false; // Disable the loading state
+        this.isLoading.set(false);
       },
       error: (error) => {
         console.error('Failed to fetch RSS feed from Medium Wrapper', error);
-        this.error = true;
-        this.isLoading = false;
-      }
+        this.error.set(true);
+        this.isLoading.set(false);
+      },
     });
   }
 }

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git config core.hooksPath .githooks 2>/dev/null || true",
+            "statusMessage": "Pointing git at the quality-gate hooks"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git commit --no-verify*)",
+      "Bash(git commit *--no-verify*)",
+      "Bash(git commit -n*)",
+      "Bash(git commit * -n*)",
+      "Bash(git push --force*)",
+      "Bash(git push *--force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)",
+      "Bash(git config --unset core.hooksPath*)",
+      "Bash(git config --unset-all core.hooksPath*)",
+      "Bash(git config * --unset core.hooksPath*)",
+      "Bash(git config * --unset-all core.hooksPath*)",
+      "Bash(git config core.hooksPath*)",
+      "Bash(git config * core.hooksPath*)",
+      "Bash(git -c core.hooksPath*)",
+      "Bash(git -c *core.hooksPath*)",
+      "Edit(**/.githooks/**)",
+      "Edit(**/.claude/settings.json)",
+      "Edit(**/scripts/check.mjs)",
+      "Edit(**/eslint.config.mjs)",
+      "Edit(**/.jscpd.json)",
+      "Edit(**/knip.json)",
+      "Edit(**/.prettierrc)",
+      "Edit(**/.prettierignore)",
+      "Edit(**/.gitattributes)",
+      "Edit(**/angular.json)",
+      "Edit(**/tsconfig*.json)",
+      "Read(**/.env)",
+      "Read(**/.env.*)"
+    ]
+  }
+}

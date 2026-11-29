@@ -1,0 +1,25 @@
+{
+  "path": [
+    "src"
+  ],
+  "format": [
+    "typescript",
+    "markup",
+    "css"
+  ],
+  "minLines": 10,
+  "minTokens": 70,
+  "threshold": 0,
+  "ignore": [
+    "**/*.spec.ts",
+    "**/testing/**",
+    "**/*.json",
+    "**/__snapshots__/**"
+  ],
+  "reporters": [
+    "console"
+  ],
+  "gitignore": true,
+  "absolute": false,
+  "exitCode": 1
+}

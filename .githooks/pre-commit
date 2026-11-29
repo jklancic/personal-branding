@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs every quality gate before a commit (scripts/check.mjs). If it fails, fix the code;
+# never skip it with --no-verify.
+exec npm run -s check
